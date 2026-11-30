@@ -612,7 +612,7 @@ def cadastrar_usuario():
                     """, (id_perfil, nome, email, senha_hash))
             conexao.commit()
             flash("Usuário cadastrado com sucesso!","success")
-            return redirect(url_for("lista_usuarios"))
+            return redirect(url_for("listar_usuarios"))
         return render_template("cadastrar_usuario.html", perfis=perfis)
 
     except IntegrityError as erro:
