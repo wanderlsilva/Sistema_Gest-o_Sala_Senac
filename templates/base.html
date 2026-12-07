@@ -32,20 +32,33 @@
                             </a>
                         </li>
 
-                        {% if session.get("id_perfil") == 1 %}
+                        
+{% if session.get("id_perfil") == 1 %}
 
-                            <li class="nav-item">
+    <li class="nav-item">
 
-                                <a class="nav-link"
-                                href="{{ url_for('listar_usuarios') }}">
+        <a class="nav-link"
+           href="{{ url_for('listar_usuarios') }}">
 
-                                    Gerenciar Usuários
+            Gerenciar Usuários
 
-                                </a>
+        </a>
 
-                            </li>
+    </li>
 
-                        {% endif %}
+    <li class="nav-item">
+
+        <a class="nav-link"
+           href="{{ url_for('gerenciar_salas') }}">
+
+            Gerenciar Salas
+
+        </a>
+
+    </li>
+
+{% endif %}
+
 
                         {% if session.get("id_perfil") in [1, 2] %}
                         <li class="nav-item">
