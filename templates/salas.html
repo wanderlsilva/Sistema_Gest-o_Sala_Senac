@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 
 {% block conteudo %}
-        <h1>Salas Cadastradas no Sistema</h1>
+<h1>Salas Cadastradas no Sistema</h1>
 <div class="border rounded-3 overflow-auto">
 
-        <table class="table table-striped mb-0">
-            <thead>
+    <table class="table table-striped mb-0">
+        <thead>
             <tr>
                 <th scope="col">ID</th>
                 <th scope="col">Nome</th>
@@ -25,13 +25,13 @@
                 <td>{{ sala.ativa }}</td>
             </tr>
             {% endfor %}
-            </thead>
-        </table>
-  
+        </thead>
+    </table>
+
 </div>
 
- <a href="{{ url_for('dashboard')}}" class="btn btn-outline-secondary mt-3">
-            Voltar
+<a href="{{ url_for('dashboard')}}" class="btn btn-outline-secondary mt-3">
+    Voltar
 </a>
 
 {% endblock %}

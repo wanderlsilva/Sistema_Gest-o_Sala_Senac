@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block conteudo %}
@@ -15,14 +14,11 @@
 
         <div class="card-body">
 
-            <form method="POST"
-                  action="{{ url_for('editar_sala',
+            <form method="POST" action="{{ url_for('editar_sala',
                           id_sala=sala.id_sala) }}">
 
                 {% if csrf_token is defined %}
-                    <input type="hidden"
-                           name="csrf_token"
-                           value="{{ csrf_token() }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 {% endif %}
 
                 <div class="row">
@@ -33,13 +29,8 @@
                             Nome
                         </label>
 
-                        <input type="text"
-                               name="nome"
-                               id="nome"
-                               class="form-control"
-                               value="{{ sala.nome }}"
-                               maxlength="50"
-                               required>
+                        <input type="text" name="nome" id="nome" class="form-control" value="{{ sala.nome }}"
+                            maxlength="50" required>
 
                     </div>
 
@@ -49,13 +40,8 @@
                             Capacidade
                         </label>
 
-                        <input type="number"
-                               name="capacidade"
-                               id="capacidade"
-                               class="form-control"
-                               value="{{ sala.capacidade }}"
-                               min="1"
-                               required>
+                        <input type="number" name="capacidade" id="capacidade" class="form-control"
+                            value="{{ sala.capacidade }}" min="1" required>
 
                     </div>
 
@@ -67,13 +53,8 @@
                         Tipo
                     </label>
 
-                    <input type="text"
-                           name="tipo"
-                           id="tipo"
-                           class="form-control"
-                           value="{{ sala.tipo }}"
-                           maxlength="30"
-                           required>
+                    <input type="text" name="tipo" id="tipo" class="form-control" value="{{ sala.tipo }}" maxlength="30"
+                        required>
 
                 </div>
 
@@ -83,23 +64,18 @@
                         Descrição
                     </label>
 
-                    <textarea name="descricao"
-                              id="descricao"
-                              class="form-control"
-                              maxlength="200"
-                              rows="4">{{ sala.descricao or '' }}</textarea>
+                    <textarea name="descricao" id="descricao" class="form-control" maxlength="200"
+                        rows="4">{{ sala.descricao or '' }}</textarea>
 
                 </div>
 
-                <button type="submit"
-                        class="btn btn-success">
+                <button type="submit" class="btn btn-success">
 
                     Salvar alterações
 
                 </button>
 
-                <a href="{{ url_for('gerenciar_salas') }}"
-                   class="btn btn-secondary">
+                <a href="{{ url_for('gerenciar_salas') }}" class="btn btn-secondary">
 
                     Cancelar
 

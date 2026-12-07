@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block conteudo %}
@@ -15,13 +14,10 @@
 
         <div class="card-body">
 
-            <form method="POST"
-                  action="{{ url_for('cadastrar_sala') }}">
+            <form method="POST" action="{{ url_for('cadastrar_sala') }}">
 
                 {% if csrf_token is defined %}
-                    <input type="hidden"
-                           name="csrf_token"
-                           value="{{ csrf_token() }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 {% endif %}
 
                 <div class="row">
@@ -32,13 +28,8 @@
                             Nome da sala
                         </label>
 
-                        <input type="text"
-                               name="nome"
-                               id="nome"
-                               class="form-control"
-                               maxlength="50"
-                               placeholder="Ex.: Laboratório 01"
-                               required>
+                        <input type="text" name="nome" id="nome" class="form-control" maxlength="50"
+                            placeholder="Ex.: Laboratório 01" required>
 
                     </div>
 
@@ -48,12 +39,7 @@
                             Capacidade
                         </label>
 
-                        <input type="number"
-                               name="capacidade"
-                               id="capacidade"
-                               class="form-control"
-                               min="1"
-                               required>
+                        <input type="number" name="capacidade" id="capacidade" class="form-control" min="1" required>
 
                     </div>
 
@@ -65,13 +51,8 @@
                         Tipo de ambiente
                     </label>
 
-                    <input type="text"
-                           name="tipo"
-                           id="tipo"
-                           class="form-control"
-                           maxlength="30"
-                           placeholder="Ex.: Laboratório"
-                           required>
+                    <input type="text" name="tipo" id="tipo" class="form-control" maxlength="30"
+                        placeholder="Ex.: Laboratório" required>
 
                 </div>
 
@@ -81,23 +62,17 @@
                         Descrição
                     </label>
 
-                    <textarea name="descricao"
-                              id="descricao"
-                              class="form-control"
-                              maxlength="200"
-                              rows="4"></textarea>
+                    <textarea name="descricao" id="descricao" class="form-control" maxlength="200" rows="4"></textarea>
 
                 </div>
 
-                <button type="submit"
-                        class="btn btn-success">
+                <button type="submit" class="btn btn-success">
 
                     Cadastrar sala
 
                 </button>
 
-                <a href="{{ url_for('gerenciar_salas') }}"
-                   class="btn btn-secondary">
+                <a href="{{ url_for('gerenciar_salas') }}" class="btn btn-secondary">
 
                     Voltar
 

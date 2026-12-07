@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block conteudo %}
@@ -20,9 +19,9 @@
 
         <a href="{{ url_for('cadastrar_sala') }}" class="btn btn-primary">
 
-    + Nova Sala
+            + Nova Sala
 
-</a>
+        </a>
 
     </div>
 
@@ -68,15 +67,15 @@
 
                                 {% if sala.ativa == 1 %}
 
-                                    <span class="badge bg-success">
-                                        Ativa
-                                    </span>
+                                <span class="badge bg-success">
+                                    Ativa
+                                </span>
 
                                 {% else %}
 
-                                    <span class="badge bg-danger">
-                                        Inativa
-                                    </span>
+                                <span class="badge bg-danger">
+                                    Inativa
+                                </span>
 
                                 {% endif %}
 
@@ -84,42 +83,36 @@
 
                             <td>
 
-                                <a href="{{ url_for('editar_sala', id_sala=sala.id_sala) }}" class="btn btn-warning btn-sm"> Editar </a>
+                                <a href="{{ url_for('editar_sala', id_sala=sala.id_sala) }}"
+                                    class="btn btn-warning btn-sm"> Editar </a>
 
 
-<form method="POST"
-      action="{{ url_for('alterar_status_sala',
-              id_sala=sala.id_sala) }}"
-      class="d-inline"
-      onsubmit="return confirm('Deseja alterar o status da sala?')">
+                                <form method="POST" action="{{ url_for('alterar_status_sala',
+              id_sala=sala.id_sala) }}" class="d-inline" onsubmit="return confirm('Deseja alterar o status da sala?')">
 
-    {% if csrf_token is defined %}
-        <input type="hidden"
-               name="csrf_token"
-               value="{{ csrf_token() }}">
-    {% endif %}
+                                    {% if csrf_token is defined %}
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    {% endif %}
 
-    {% if sala.ativa == 1 %}
+                                    {% if sala.ativa == 1 %}
 
-        <button type="submit"
-                class="btn btn-danger btn-sm">
+                                    <button type="submit" class="btn btn-danger btn-sm">
 
-            Desativar
+                                        Desativar
 
-        </button>
+                                    </button>
 
-    {% else %}
+                                    {% else %}
 
-        <button type="submit"
-                class="btn btn-success btn-sm">
+                                    <button type="submit" class="btn btn-success btn-sm">
 
-            Ativar
+                                        Ativar
 
-        </button>
+                                    </button>
 
-    {% endif %}
+                                    {% endif %}
 
-</form>
+                                </form>
 
                             </td>
 
