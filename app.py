@@ -1453,8 +1453,8 @@ def suporte():
     equipe = [
         {
             "nome": "Wander Luiz",
-            "cargo": "Desenvolvimento de Sistemas",
-            "descricao": "Responsável pela manutenção e desenvolvimento do sistema.",
+            "cargo": "Docente do Curso de Desenvolvimento de Sistemas",
+            "descricao": "Responsável pela orientação no desenvolvimento do sistema.",
             "foto": "Perfil.jpg",
             "telefone": "(67) 99631-7498",
             "whatsapp": "+55 67 9631-7498",
