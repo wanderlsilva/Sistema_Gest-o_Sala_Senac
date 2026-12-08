@@ -60,7 +60,9 @@ def conectar_banco():
 
 @app.route("/")
 def inicio():
-    return "<h1>Bem-Vindo ao Sistema de Reserva de Sala do Senac</h1>"
+    if session.get("id_usuario"):
+        return redirect(url_for("dashboard"))
+    return redirect(url_for("login"))
 
 @app.route("/administracao")
 @perfil_obrigatorio(SUPERUSUARIO, ADMINISTRATIVO)
@@ -1440,6 +1442,39 @@ def alterar_status_sala(id_sala):
         if conexao is not None:
             conexao.close()
 
+# ======================================
+# CENTRAL DE SUPORTE TÉCNICO
+# ======================================
+
+@app.route("/suporte")
+@login_obrigatorio
+def suporte():
+
+    equipe = [
+        {
+            "nome": "Wander Luiz",
+            "cargo": "Desenvolvimento de Sistemas",
+            "descricao": "Responsável pela manutenção e desenvolvimento do sistema.",
+            "foto": "Perfil.jpg",
+            "telefone": "(67) 99631-7498",
+            "whatsapp": "+55 67 9631-7498",
+            "email": "wander.flores@ms.senac.br"
+        },
+        {
+            "nome": "Nome do responsável 2",
+            "cargo": "Suporte Operacional",
+            "descricao": "Responsável pelo atendimento e orientação aos usuários.",
+            "foto": "suporte2.jpg",
+            "telefone": "(67) 9XXXX-XXXX",
+            "whatsapp": "",
+            "email": ""
+        }
+    ]
+
+    return render_template(
+        "suporte.html",
+        equipe=equipe
+    )
 
 if __name__ == "__main__":
     app.run(debug=os.getenv('FLASK_DEBUG') == '1')

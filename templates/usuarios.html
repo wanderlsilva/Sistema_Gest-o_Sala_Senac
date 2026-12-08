@@ -64,11 +64,11 @@
 
                                 {% if usuario.id_usuario != session["id_usuario"] %}
                                 <form method="POST"
-                                        class="d-inline"
+                                        class="d-inline form-confirmacao"
                                         action="{{ url_for(
                                             'alterar_status_usuario', id_usuario=usuario.id_usuario
                                         )}}"
-                                        onsubmit="return confirm('Deseja alterar o status do usuario?')">
+                                        data-mensagem="Deseja alterar o status do usuario?">
                                     {% if csrf_token is defined %}
                                     <input type="hidden"
                                             name="csrf_token"

@@ -88,7 +88,7 @@
 
 
                                 <form method="POST" action="{{ url_for('alterar_status_sala',
-              id_sala=sala.id_sala) }}" class="d-inline" onsubmit="return confirm('Deseja alterar o status da sala?')">
+              id_sala=sala.id_sala) }}" class="d-inline form-confirmacao" data-mensagem="Deseja alterar o status da sala?">
 
                                     {% if csrf_token is defined %}
                                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
